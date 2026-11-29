@@ -919,6 +919,7 @@ function drawChar(w,sx,sy,W,h,ph,amp,mouth,alpha,extra){
     if(__sq.c.width<pw||__sq.c.height<pht){__sq.c.width=Math.max(pw,__sq.c.width);__sq.c.height=Math.max(pht,__sq.c.height)}
     ctx=__sq.x;ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;ctx.clearRect(0,0,pw,pht);ctx.setTransform(DPR,0,0,DPR,ww/2*DPR,(hh/2+pad)*DPR);al=1}
   var FINR={S:[.22,.66,.47,1,.45,.66],Z:[.22,.66,.47,1,.45,.66],s:[.22,.66,.47,1,.45,.66],J:[.48,.52,.66,.85,.64,.52],N:[.3,.58,.55,.92,.5,.6],B:[98/360,176/340,180/360,244/340,116/360,208/340]};
+  var WARPR={M:[.22,.48,.55,.98],m:[.22,.48,.55,.98],T:[.2,.56,.58,.98],K:[.18,.42,.6,.98]};
   var oldWave=(w==="A"||w==="O");
   function slices(img){var al0=ctx.globalAlpha;
     if(al0>=.99||oldWave)return slicesI(img);
@@ -930,16 +931,16 @@ function drawChar(w,sx,sy,W,h,ph,amp,mouth,alpha,extra){
     var u0=.58,M=16,bob=Math.sin(ph*.5)*amp*hh*.012,aT=Math.max(-.42,Math.min(.42,Math.sin(ph)*amp*.3)),px=-ww/2+ww*u0,py=bob,sd=ww*(1-u0)/M,j;
     for(j=0;j<M;j++){var f=(j+.5)/M,th=aT*Math.pow(f,1.6);ctx.save();ctx.translate(px,py);ctx.rotate(th);ctx.drawImage(img._hole||img,nw*(u0+(1-u0)*j/M),0,nw*(1-u0)/M,nh,0,-hh/2,sd+1.3,hh);ctx.restore();px+=Math.cos(th)*sd;py+=Math.sin(th)*sd}
     var fs=FINR[w],hole=img;
-    if(fs&&img.complete&&nw){if(!img._hole){var hc=document.createElement("canvas");hc.width=nw;hc.height=nh;var hx=hc.getContext("2d");hx.drawImage(img,0,0);hx.clearRect(nw*fs[0],nh*fs[1],nw*(fs[2]-fs[0]),nh*(fs[3]-fs[1]));img._hole=hc;var fc2=document.createElement("canvas");fc2.width=Math.max(1,Math.round(nw*(fs[2]-fs[0])));fc2.height=Math.max(1,Math.round(nh*(fs[3]-fs[1])));fc2.getContext("2d").drawImage(img,nw*fs[0],nh*fs[1],nw*(fs[2]-fs[0]),nh*(fs[3]-fs[1]),0,0,fc2.width,fc2.height);img._fin=fc2}
+    if(fs&&img.complete&&nw){if(!img._hole){var hc=document.createElement("canvas");hc.width=nw;hc.height=nh;var hx=hc.getContext("2d");hx.drawImage(img,0,0);var rx=Math.round(nw*fs[0]),ry=Math.round(nh*fs[1]),rw=Math.round(nw*(fs[2]-fs[0])),rh=Math.round(nh*(fs[3]-fs[1]));hx.clearRect(rx,ry,rw,rh);if(rx>3)hx.drawImage(img,rx-2,ry,1,rh,rx,ry,rw,rh);img._hole=hc;var fc2=document.createElement("canvas");fc2.width=Math.max(1,Math.round(nw*(fs[2]-fs[0])));fc2.height=Math.max(1,Math.round(nh*(fs[3]-fs[1])));fc2.getContext("2d").drawImage(img,nw*fs[0],nh*fs[1],nw*(fs[2]-fs[0]),nh*(fs[3]-fs[1]),0,0,fc2.width,fc2.height);img._fin=fc2}
       ctx.drawImage(img._hole,0,0,nw*u0,nh,-ww/2,-hh/2+bob,ww*u0+1,hh);
       ctx.save();ctx.translate(-ww/2+ww*fs[4],-hh/2+hh*fs[5]+bob);ctx.rotate(Math.sin(ph*1.4+1)*(.2+Math.min(1,amp)*.35));ctx.drawImage(img._fin,-(fs[4]-fs[0])*ww,-(fs[5]-fs[1])*hh,ww*(fs[2]-fs[0]),hh*(fs[3]-fs[1]));ctx.restore();return}
-    var fa=.25+Math.min(1,amp),fl=Math.sin(ph*1.4+1)*fa*hh*.035,F0=.22,F1=.54,FC=6,BN=5,V0=.45,V1=.95,fk,fb;
+    var WR=WARPR[w]||[.22,.54,.45,.95],fa=.25+Math.min(1,amp),fl=Math.sin(ph*1.4+1)*fa*hh*.045,F0=WR[0],F1=WR[1],FC=6,BN=5,V0=WR[2],V1=WR[3],fk,fb;
     ctx.drawImage(img,0,0,nw*F0,nh,-ww/2,-hh/2+bob,ww*F0+1,hh);
     ctx.drawImage(img,nw*F1,0,nw*(u0-F1),nh,-ww/2+ww*F1,-hh/2+bob,ww*(u0-F1)+1,hh);
     for(fk=0;fk<FC;fk++){var ua=F0+(F1-F0)*fk/FC,ub=F0+(F1-F0)*(fk+1)/FC,bu=Math.pow(Math.sin(Math.PI*(fk+.5)/FC),2),sx=nw*ua,sw2=nw*(ub-ua),dx=-ww/2+ww*ua,dw2=ww*(ub-ua)+1;
-      ctx.drawImage(img,sx,0,sw2,nh*V0,dx,-hh/2+bob,dw2,hh*V0+3);
+      ctx.drawImage(img,sx,0,sw2,nh*V0+nh*.04,dx,-hh/2+bob,dw2,hh*V0+hh*.04);
       for(fb=0;fb<BN;fb++){var va=V0+(V1-V0)*fb/BN,vb=V0+(V1-V0)*(fb+1)/BN,bv=Math.pow(Math.sin(Math.PI*(fb+.5)/BN),2);
-        ctx.drawImage(img,sx,nh*va,sw2,nh*(vb-va),dx,-hh/2+hh*va+bob+fl*bu*bv,dw2,hh*(vb-va)+3)}
+        ctx.drawImage(img,sx,nh*va,sw2,Math.min(nh-nh*va,nh*(vb-va)+nh*.04),dx,-hh/2+hh*va+bob+fl*bu*bv,dw2,hh*(vb-va)+hh*.04)}
       ctx.drawImage(img,sx,nh*V1,sw2,nh*(1-V1),dx,-hh/2+hh*V1+bob,dw2,hh*(1-V1))}}
   ctx.globalAlpha=al;
   slices(A);
