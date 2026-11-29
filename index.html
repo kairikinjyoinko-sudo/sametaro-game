@@ -918,8 +918,9 @@ function drawChar(w,sx,sy,W,h,ph,amp,mouth,alpha,extra){
   if(tint){pw=Math.ceil(ww*DPR+2);pht=Math.ceil((hh+pad*2)*DPR+2);if(!__sq.c){__sq.c=document.createElement("canvas");__sq.x=__sq.c.getContext("2d")}
     if(__sq.c.width<pw||__sq.c.height<pht){__sq.c.width=Math.max(pw,__sq.c.width);__sq.c.height=Math.max(pht,__sq.c.height)}
     ctx=__sq.x;ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;ctx.clearRect(0,0,pw,pht);ctx.setTransform(DPR,0,0,DPR,ww/2*DPR,(hh/2+pad)*DPR);al=1}
-  var FINR={S:[.215,.705,.47,1,.235,.715],Z:[.215,.705,.47,1,.235,.715],s:[.215,.705,.47,1,.235,.715],J:[.48,.52,.66,.85,.64,.52],N:[.3,.58,.55,.92,.5,.6],B:[98/360,176/340,180/360,244/340,116/360,208/340]};
+  var FINR={J:[.48,.52,.66,.85,.64,.52],N:[.3,.58,.55,.92,.5,.6],B:[98/360,176/340,180/360,244/340,116/360,208/340]};
   var FINPOLY={M:{p:[[.213,.591],[.245,.714],[.33,.838],[.432,.9],[.464,.84],[.371,.697],[.266,.572]],v:[.24,.585]},T:{p:[[.214,.669],[.32,.753],[.484,.813],[.546,.816],[.539,.8],[.457,.688],[.384,.618],[.319,.575],[.237,.564],[.235,.585]],v:[.226,.605]},K:{p:[[.188,.639],[.265,.709],[.336,.749],[.447,.77],[.391,.656],[.328,.601],[.274,.58],[.216,.583]],v:[.2,.61]}};
+  FINPOLY.S={p:[[.226,.631],[.222,.646],[.244,.777],[.307,.908],[.437,1],[.338,.692]],v:[.235,.645]};FINPOLY.Z=FINPOLY.S;FINPOLY.s=FINPOLY.S;
   FINPOLY.m=FINPOLY.M;
   (function(){for(var k in FINPOLY){var P=FINPOLY[k];if(P.r)continue;var x0=1,y0=1,x1=0,y1=0;P.p.forEach(function(q){x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])});P.r=[x0-.006,y0-.006,x1+.006,y1+.006,P.v[0],P.v[1]]}})();
   var WARPR={M:[.22,.48,.55,.98],m:[.22,.48,.55,.98],T:[.2,.56,.58,.98],K:[.18,.42,.6,.98]};
