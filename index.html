@@ -456,7 +456,7 @@ try{var _o=JSON.parse(localStorage.getItem("sametaro_save")||"null");if(_o){if(_
 try{SV.best=Math.max(SV.best,+localStorage.getItem("sametaro_best")||0)}catch(e){}
 function save(){try{localStorage.setItem("sametaro_save",JSON.stringify(SV))}catch(e){}}
 best=SV.best;who=SV.sel;
-var CP={Q:7000,B:9000,J:25000,N:12000,M:2000,S:10000,H:15000,T:20000,g:3000,m:6000,s:15000,K:8000,A:10000,O:10000,Z:12000,R:30000},UC=[40,80,140,220,320],UN={spd:"スピード",food:"おなか",dash:"ダッシュ"};
+var CP={Q:7000,B:9000,J:25000,N:12000,M:2000,S:4000,H:5500,T:6000,g:3000,m:6000,s:15000,K:8000,A:10000,O:10000,Z:5000,R:30000},UC=[40,80,140,220,320],UN={spd:"スピード",food:"おなか",dash:"ダッシュ"};
 function rnd(a,b){return a+Math.random()*(b-a)}
 function lvDef(){return LV[lv-1]}
 function lenM(){return LMAX[who]*(0.14+0.86*(lv-1)/10)}
