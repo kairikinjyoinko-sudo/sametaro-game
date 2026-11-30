@@ -55,6 +55,14 @@ body{margin:0;background:var(--ink);color:var(--ui);font-family:"Hiragino Maru G
 .pick b,.ppick b{font-size:15px}.pick small,.ppick small{font-size:12px;opacity:.85}.petbox{width:100%;max-width:420px;margin-top:6px}.pethd{font-weight:900;font-size:16px;margin-bottom:6px}
 .pick.on,.ppick.on{background:var(--accent);border-color:#fff}
 .pick:focus-visible,.ppick:focus-visible{outline:4px solid #ffe45e;outline-offset:2px}
+
+.slidebox{width:100%;max-width:520px;margin-top:6px}
+.slidewrap{position:relative;display:flex;align-items:stretch;gap:4px}
+#picks{display:flex!important;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:8px;flex:1;min-width:0;padding:4px 2px 8px;-webkit-overflow-scrolling:touch}
+#picks .pick{flex:0 0 112px;scroll-snap-align:start}
+#picks::-webkit-scrollbar{height:8px}#picks::-webkit-scrollbar-thumb{background:rgba(255,255,255,.35);border-radius:6px}
+.sarr{flex:0 0 30px;border:2px solid var(--panel-line);background:rgba(255,255,255,.14);color:#fff;border-radius:12px;font:inherit;font-size:16px;cursor:pointer}
+.sarr:focus-visible{outline:4px solid #ffe45e}
 #pad{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));width:168px;height:132px;display:none;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:6px;z-index:3}
 #pad button{font:inherit;font-size:22px;font-weight:900;border-radius:14px;border:3px solid #fff;background:rgba(6,35,61,.7);color:#fff;touch-action:none}
 #pad button.on{background:var(--accent)}
@@ -160,9 +168,8 @@ body.homeon .app{visibility:hidden}
     <h1>はらぺこ<br>サメ太郎</h1>
     <div class="hcols">
       <div class="hero"><img id="heroimg" alt=""><div id="heroname"></div><div class="small" id="herostat"></div>
-        <div class="petbox"><div class="pethd">🐾 ペット（おすと ついてくるよ）</div><div class="picks" id="petpicks"><button class="ppick" data-p="M"><img alt=""><b>ミニマーダイ</b><small></small></button><button class="ppick" data-p="S"><img alt=""><b>ミニサメ太郎</b><small></small></button><button class="ppick" data-p="G"><img alt=""><b>ミニブロきち</b><small></small></button></div></div></div>
-      <div class="hside">
-        <div class="picks" id="picks">
+        <div class="petbox"><div class="pethd">🐾 ペット（おすと ついてくるよ）</div><div class="picks" id="petpicks"><button class="ppick" data-p="M"><img alt=""><b>ミニマーダイ</b><small></small></button><button class="ppick" data-p="S"><img alt=""><b>ミニサメ太郎</b><small></small></button><button class="ppick" data-p="G"><img alt=""><b>ミニブロきち</b><small></small></button></div></div>
+        <div class="slidebox"><div class="pethd">🐟 さかなひょう（よこに スライド）</div><div class="slidewrap"><button class="sarr" id="sl" aria-label="ひだり">◀</button><div class="picks" id="picks">
           <button class="pick" data-w="R"><img alt=""><b>ロボキンギョ</b><small>8mまで・まち</small></button>
           <button class="pick" data-w="s"><img alt=""><b>ハロウィン<br>サメ太郎</b><small>5mまで</small></button>
           <button class="pick" data-w="J"><img alt=""><b>カジキ<br>マグロ</b><small>3.5mまで</small></button>
@@ -180,7 +187,8 @@ body.homeon .app{visibility:hidden}
           <button class="pick" data-w="M"><img alt=""><b>マーダイ</b><small>4mまで・はやい</small></button>
           <button class="pick" data-w="K"><img alt=""><b>キンギョ</b><small>10cmまで</small></button>
           <button class="pick" data-w="G"><img alt=""><b>ブロきち</b><small>3mまで</small></button>
-        </div>
+        </div><button class="sarr" id="sr" aria-label="みぎ">▶</button></div></div></div>
+      <div class="hside">
         <div class="stages" id="stages"><button class="stg" data-s="sea"><b>🌊 うみ</b><small>りょうはしは ひがた ／ テトラポット</small></button></div>
         <div class="ups" id="ups"></div>
         <div class="small" id="hmsg">レベル5から、サメ太郎は くらげと ウニ、マーダイは くらげが たべられるよ。ブロきちは たべられないよ。</div>
@@ -2760,6 +2768,7 @@ function makeSquidSprite(open,ph){ph=ph||0;
   mk(SPR.S[0],0);mk(SPR.S[1],1)})();
 (function(){SQF=[];SQBOX=null;(function(){var o1=makeSquidSprite(1,0);SQF.push([makeSquidSprite(0,0),o1]);for(var q=1;q<8;q++)SQF.push([makeSquidSprite(0,q*.7854),makeSquidSprite(1,q*.7854)])})();SPR.A=[SQF[0][0],SQF[0][1]];SPR.O=[makeOctoSprite(0),makeOctoSprite(1)];SPR.J=[makeFishSprite("kajiki",100,0),makeFishSprite("kajiki",100,1)];SPR.N=[makeFishSprite("maguro",100,0),makeFishSprite("maguro",100,1)];SPR.K=SPX("kingyo");SPR.T=SPX("taman");SPR.H=SPX("hirame")})();
 Array.prototype.forEach.call(document.querySelectorAll(".ppick"),function(b){var k=b.getAttribute("data-p");b.querySelector("img").src=SPR[k][0].src;b.addEventListener("click",function(){if(!SV.petOwn[k]){if(SV.coins>=PCP[k]){SV.coins-=PCP[k];SV.petOwn[k]=1;SV.pet=k;save();petLabel();renderHome();msg("ペットを かったよ！");return}msg("コインが たりないよ");return}SV.pet=SV.pet===k?"":k;save();petLabel();pet.x=P?P.x-120:0;renderHome();msg(SV.pet?"ミニの ペットが ついてくるよ！":"ペットは おやすみ")})});
+(function(){var pk=document.getElementById("picks");if(!pk)return;var L=document.getElementById("sl"),R=document.getElementById("sr");if(L)L.addEventListener("click",function(){pk.scrollBy({left:-230,behavior:"smooth"})});if(R)R.addEventListener("click",function(){pk.scrollBy({left:230,behavior:"smooth"})});setTimeout(function(){var on=pk.querySelector(".pick.on");if(on)pk.scrollTo({left:Math.max(0,on.offsetLeft-pk.offsetLeft-8),behavior:"auto"})},400)})();
 Array.prototype.forEach.call(document.querySelectorAll(".pick"),function(b){var k=b.getAttribute("data-w");b.querySelector("img").src=SPR[k][0].src;b.addEventListener("click",function(){pickChar(k)})});
 (function(){
   function hex(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
